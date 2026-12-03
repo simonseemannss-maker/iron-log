@@ -2012,7 +2012,9 @@ const F3={};
 const B3URL='athlete.glb';
 function f3load(){if(F3.p)return F3.p;
  F3.p=Promise.all([import('https://cdn.jsdelivr.net/npm/three@0.160.0/+esm'),import('https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/loaders/GLTFLoader.js/+esm')])
- .then(async([T,L])=>{const g=await new L.GLTFLoader().loadAsync(B3URL);F3.T=T;F3.R=b3Init(T,g);const old=F3.R.mesh.material;
+ .then(async([T,L])=>{let buf=null;try{const r=await fetch(B3URL);if(r.ok&&!/text|html/.test(r.headers.get('content-type')||''))buf=await r.arrayBuffer()}catch(e){}
+  if(!buf){const t=(await(await fetch(B3URL+'.txt')).text()).replace(/\s+/g,'');const bin=atob(t);const u8=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u8[i]=bin.charCodeAt(i);buf=u8.buffer}
+  const g=await new L.GLTFLoader().parseAsync(buf,'');F3.T=T;F3.R=b3Init(T,g);const old=F3.R.mesh.material;
   F3.R.mesh.material=new T.MeshPhysicalMaterial({color:0xffffff,vertexColors:true,normalMap:old.normalMap,normalScale:new T.Vector2(1,1),roughnessMap:old.roughnessMap,roughness:.62,metalness:0,clearcoat:.22,clearcoatRoughness:.55,sheen:.35,sheenRoughness:.7,sheenColor:new T.Color(0x9fb6ff)});
   F3.K=b3PropKit(T,b3Mats(T));F3.E=b3Equip(T,F3.K);return T})
  .catch(e=>{console.warn('3D figures unavailable',e);F3.fail=1;return null});return F3.p}
